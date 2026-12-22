@@ -1,0 +1,12 @@
+# 运行时依赖：runtime/ 的写作/校验/制图/渲染全用标准库；下面只是「多格式抽取 + 读图」所需
+python-pptx>=0.6.23      # .pptx
+pypdf>=4.0               # .pdf（文本层）
+pdfplumber>=0.10         # .pdf（表格/版面，可选增强）
+python-docx>=1.1         # .docx
+openpyxl>=3.1            # .xlsx
+beautifulsoup4>=4.12     # .html
+Pillow>=10.0             # 图片缩放/格式转换（识图前压缩）
+
+# 可选：本地 OCR（任选一个，装了就自动用）
+# rapidocr-onnxruntime   # 轻量、无需 GPU，中文效果好（推荐）
+# pytesseract            # 需要系统已装 tesseract-ocr 与 chi_sim 语言包

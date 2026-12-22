@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install system OCR (optional, for vision tests)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng poppler-utils
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Compile all
+        run: python -m compileall -q runtime scripts tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Selfcheck (offline)
+        run: python runtime/tutor.py selfcheck
